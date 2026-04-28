@@ -17,6 +17,7 @@
                     <a class="nav-link" href="/login">ログイン</a>
                     <a class="nav-link" href="/register">ユーザー登録</a>
                     <% } else{%>
+                        <span class="navbar-text me-5"><strong>ログイン中: <%=  currentUser.username %></strong></span>
                         <a class="nav-link" href="/logout">ログアウト</a>
                     <% } %>
             </div>
