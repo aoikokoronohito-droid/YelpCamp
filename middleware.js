@@ -1,3 +1,7 @@
+const ExpressError = require(`./utils/ExpressError`);
+const { campgroundSchema } = require(`./schemas`);
+const Campground = require(`./models/campground`);
+
 module.exports.isLoggedIn = (req, res, next) => {
     console.log(`req.user`,req.user);
     if (!req.isAuthenticated()) {
