@@ -15,16 +15,21 @@
                     <li class="list-group-item text-muted">
                         <%= campground.location %>
                     </li>
+                    <li class="list-group-item text-muted">
+                        登録者:<%= campground.author.username %>
+                    </li>
                     <li class="list-group-item">
                         <%= campground.price %>円/1泊
                     </li>
                 </ul>
                 <div class="card-body d-flex justify-content-evenly">
-                    <a class="btn btn-info " href="/campgrounds/<%= campground._id %>/edit">編集</a>
                     <a class="btn btn-success" href="/campgrounds">一覧に戻る</a>
-                    <form action="/campgrounds/<%= campground._id %>?_method=DELETE" method="POST">
-                        <button class="btn btn-danger">削除する</button>
-                    </form>
+                    <% if( currentUser&& campground.author.equals(currentUser._id)) {%>
+                        <a class="btn btn-info " href="/campgrounds/<%= campground._id %>/edit">編集</a>
+                        <form action="/campgrounds/<%= campground._id %>?_method=DELETE" method="POST">
+                            <button class="btn btn-danger">削除する</button>
+                        </form>
+                        <% } %>
                 </div>
             </div>
         </div>
@@ -57,7 +62,8 @@
                         <p class="card-text">
                         <p>レビュー：<%= review.body %>
                         </p>
-                        <form action="/campgrounds/<%= campground._id %>/reviews/<%= review._id %>?_method=DELETE" method="POST">
+                        <form action="/campgrounds/<%= campground._id %>/reviews/<%= review._id %>?_method=DELETE"
+                            method="POST">
                             <button class="btn btn-sm btn-danger">削除</button>
                         </form>
                     </div>

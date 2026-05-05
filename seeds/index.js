@@ -23,6 +23,7 @@ const seedDB = async () => {
         const price = Math.floor(Math.random() * 2000 + 1000)
 
         const camp = new Campground({
+            author:`69ed071745a62a42ee64e4e5`,
             location: `${cities[randomCityIndex].prefecture}${cities[randomCityIndex].city}`,
             title: `${sample(descriptors)}・${sample(places)}`,
             image: `https://picsum.photos/400/300`,
