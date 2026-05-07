@@ -4,33 +4,12 @@ const catchAsync = require(`../utils/catchAsync`);
 const ExpressError = require(`../utils/ExpressError`);
 const Campground = require(`../models/campground`);
 const Review = require(`../models/review`);
-const {CampgroundSchema ,reviewSchema} = require(`../schemas`);
+const {CampgroundSchema ,reviewSchema } = require(`../schemas`);
+const {validateReview, isAuthor, isLoggedIn, isReviewAuthor} = require(`../middleware`);
+const reviews = require (`../controllers/reviews`)
 
-const validateReview = (req, res, next) => {
-    const { error } = reviewSchema.validate(req.body);
-    if (error) {
-        const msg = error.details.map(detail => detail.message).join(`,`);
-        throw new ExpressError(msg, 400)
-    } else {
-        next();
-    }
-}
+router.post(`/`, isLoggedIn,validateReview,catchAsync(reviews.createReview));
 
-router.post(`/`, validateReview,catchAsync(async (req, res) => {
-    const campground = await Campground.findById(req.params.id);
-    const review = new Review(req.body.review);
-    campground.reviews.push(review);
-    await review.save();
-    await campground.save();
-    req.flash(`success`,`レビューを登録しました`)
-    res.redirect(`/campgrounds/${campground._id}`);
-}));
-
-router.delete(`/:reviewId`, catchAsync(async (req,res)=>{
-    const {id, reviewId} = req.params;
-    await Campground.findByIdAndUpdate(id, {$pull:{reviews: reviewId}});
-    await Review.findByIdAndDelete(reviewId);
-    res.redirect(`/campgrounds/${id}`)
-}))
+router.delete(`/:reviewId`, isLoggedIn ,isReviewAuthor,catchAsync(reviews.deleteReview))
 
 module.exports = router;
