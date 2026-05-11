@@ -3,7 +3,7 @@
     <div class="row">
         <h1 class="text-center">キャンプ場の新規登録</h1>
         <div class="offset-3 col-6">
-            <form action="/campgrounds" method="POST" class="validated-form" novalidate>
+            <form action="/campgrounds" method="POST" class="validated-form" novalidate enctype="multipart/form-data">
                 <div>
                     <label class="form-label" for="title">タイトル</label>
                     <input class="form-control" type="text" name="campground[title]" id="title" placeholder="title"
@@ -17,10 +17,11 @@
                     <div class="valid-feedback">ok</div>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label" for="image">画像URL</label>
+                    <!-- <label class="form-label" for="image">画像URL</label>
                     <input class="form-control" type="text" name="campground[image]" id="location" placeholder="image"
                         required>
-                    <div class="valid-feedback">ok</div>
+                    <div class="valid-feedback">ok</div> -->
+                    <input type="file" name="image" id="" multiple>
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="price">価格</label>

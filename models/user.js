@@ -10,10 +10,6 @@ const userSchema = new Schema({
     }
 });
 
-console.log('--- デバッグ開始 ---');
-console.log('中身:', passportLocalMongoose);
-console.log('タイプ:', typeof passportLocalMongoose);
-console.log('--- デバッグ終了 ---');
 
 userSchema.plugin(passportLocalMongoose, {
     errorMessages: {

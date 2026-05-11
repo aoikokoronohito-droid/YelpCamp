@@ -1,5 +1,4 @@
 const User = require(`../models/user`);
-const passport = require("passport");
 
 module.exports.renderRegister = (req, res) => {
     res.render(`users/register`);
@@ -13,7 +12,7 @@ module.exports.register = async (req, res, next) => {
         req.login(registeredUser, err => {
             if (err) return next(err)
             req.flash(`success`, `ようこそ!`)
-            res.redirect(`campgrounds`);
+            res.redirect(`/campgrounds`);s
         });
     } catch (e) {
         req.flash(`error`, e.message);
@@ -25,9 +24,7 @@ module.exports.renderLogin = (req, res) => {
     res.render(`users/login`);
 }
 
-module.exports.login = passport.authenticate(`local`, {
-    failureFlash: true, failureRedirect: `/login`
-}), (req, res) => {
+module.exports.login = (req, res) => {
     req.flash(`success`, `お帰りなさい`);
     const redirectUrl = res.locals.returnTo || `/campgrounds`;
     res.redirect(redirectUrl);
