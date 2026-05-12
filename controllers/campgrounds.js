@@ -11,12 +11,12 @@ module.exports.renderNewForm = (req, res) => {
 
 module.exports.showCampground = async (req, res) => {
     const campground = await Campground.findById(req.params.id)
-    .populate({
-        path:`reviews`,
-        populate:{
-            path:`author`
-        }
-    }).populate(`author`);
+        .populate({
+            path: `reviews`,
+            populate: {
+                path: `author`
+            }
+        }).populate(`author`);
     console.log(campground)
     if (!campground) {
         req.flash(`error`, `キャンプ場が見つかりませんでした`);
@@ -29,14 +29,15 @@ module.exports.showCampground = async (req, res) => {
 
 module.exports.createCampground = async (req, res) => {
     const campground = new Campground(req.body.campground);
-    console.log(req.user)
+    campground.images = req.files.map(f => ({ url: f.path, filename: f.filename }))
     campground.author = req.user._id;
     await campground.save();
+    console.log(campground)
     req.flash(`success`, `新しいキャンプ場を登録したぞはげ`);
     res.redirect(`/campgrounds/${campground._id}`);
 };
 
-module.exports.renderEditForm =async (req, res) => {
+module.exports.renderEditForm = async (req, res) => {
     const { id } = req.params;
     const campground = await Campground.findById(req.params.id);
     if (!campground) {
@@ -51,10 +52,13 @@ module.exports.updateCampground = async (req, res) => {
     const campground = await Campground.findById(id);
     if (!campground.author.equals(req.user._id)) {
         req.flash(`error`, `更新する権限がないぞはげ`);
-        return res.redirect(`/campgrounds/${id}`);
+        return res.redirect(`/campgrounds/${campground._id}`);
     }
 
     await Campground.findByIdAndUpdate(id, { ...req.body.campground });
+    const imgs = req.files.map(f => ({ url: f.path, filename: f.filename }))
+    campground.images.push(...imgs);
+    await campground.save();
     req.flash(`success`, `キャンプ場を更新しました`)
     res.redirect(`/campgrounds/${id}`);
 }

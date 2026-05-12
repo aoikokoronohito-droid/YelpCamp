@@ -23,12 +23,26 @@ const seedDB = async () => {
         const price = Math.floor(Math.random() * 2000 + 1000)
 
         const camp = new Campground({
-            author:`69ed071745a62a42ee64e4e5`,
+            author: `69ed071745a62a42ee64e4e5`,
             location: `${cities[randomCityIndex].prefecture}${cities[randomCityIndex].city}`,
             title: `${sample(descriptors)}・${sample(places)}`,
             image: `https://picsum.photos/400/300`,
             description: `吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。吾輩はここで始めて人間というものを見た。しかもあとで聞くとそれは書生という人間中で一番獰悪な種族であったそうだ。この書生というのは時々我々を捕えて煮て食うという話である。しかしその当時は何という考もなかったから別段恐しいとも思わなかった。`,
-            price:price,
+            price: price,
+            images: [
+                {
+                    url: 'https://res.cloudinary.com/daerghzuu/image/upload/v1778594180/YelpCamp/yefizhuxf5cf2fwng15o.jpg',
+                    filename: 'YelpCamp/yefizhuxf5cf2fwng15o'
+                },
+                {
+                    url: 'https://res.cloudinary.com/daerghzuu/image/upload/v1778594181/YelpCamp/vdpsvmhvrav5vipytxlw.jpg',
+                    filename: 'YelpCamp/vdpsvmhvrav5vipytxlw'
+                },
+                {
+                    url: 'https://res.cloudinary.com/daerghzuu/image/upload/v1778594182/YelpCamp/cpaf35ttj4syewmdejsc.jpg',
+                    filename: 'YelpCamp/cpaf35ttj4syewmdejsc'
+                }
+            ]
         });
         await camp.save();
     }

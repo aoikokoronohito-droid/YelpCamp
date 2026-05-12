@@ -22,7 +22,10 @@ module.exports.storeReturnTo=(req,res,next)=>{
 
 module.exports.validateCampground = (req, res, next) => {
 
-    const { error } = campgroundSchema.validate(req.body)
+    // const { error } = campgroundSchema.validate(req.body)
+    console.log("=== Joiチェック直前のreq.body ===");
+    console.log(req.body); // これが「犯行現場」の証拠写真です
+    console.log("===============================");
     if (error) {
         const msg = error.details.map(detail => detail.message).join(`,`);
         throw new ExpressError(msg, 400)

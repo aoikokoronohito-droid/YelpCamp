@@ -3,7 +3,7 @@
     <div class="row">
         <h1 class="text-center">キャンプ場の編集</h1>
         <div class="offset-3 col-6">
-            <form action="/campgrounds/<%= campground._id %>?_method=PUT" method="POST" novalidate class="validated-form">
+            <form action="/campgrounds/<%= campground._id %>?_method=PUT" method="POST" novalidate class="validated-form"enctype="multipart/formdata">
                 <div>
                     <label class="form-label" for="title">タイトル</label>
                     <input class="form-control" type="text" name="campground[title]" id="title" placeholder="title"
@@ -15,9 +15,8 @@
                         placeholder="location" value="<%= campground.location %>" required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label" for="image">画像URL</label>
-                    <input class="form-control" type="text" name="campground[image]" id="location" placeholder="image"
-                        value="<%= campground.image %>" required>
+                    <label class="form-label" for="image">画像を追加</label>
+                    <input type="file" name="image" multiple>
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="price">価格</label>
