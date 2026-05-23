@@ -15,6 +15,8 @@ const passport = require(`passport`)
 const LocalStrategy = require(`passport-local`);
 const User = require(`./models/user`);
 
+const mongoSanitize = require(`express-mongo-sanitize`);
+
 const userRoutes = require(`./routes/users`);
 const campgroundsRoutes = require(`./routes/campground`);
 const reviewRoutes = require(`./routes/review`);
@@ -37,6 +39,7 @@ app.use(methodOverride(`_method`));
 app.use(express.static(path.join(__dirname, `public`)));
 const flash =  require(`connect-flash`);
 const { default: passportLocalMongoose } = require("passport-local-mongoose");
+app.use(mongoSanitize());
 
 const sessionOptions = {
     secret: `mySecret`,
@@ -57,7 +60,8 @@ passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
 
 app.use((req,res,next)=>{
-    res.locals.currentUser=req.user;
+    console.log(req.query);
+    res.locals.currentUser=req.user || null;
     res.locals.success = req.flash(`success`);
     res.locals.error = req.flash(`error`);
     next();

@@ -1,4 +1,6 @@
 const Campground = require(`../models/campground`);
+const { cloudinary } = require(`../cloudinary`);
+const {createGeo} = require("../public/javascripts/createGeo.js");
 
 module.exports.index = async (req, res) => {
     const campgrounds = await Campground.find({});
@@ -17,7 +19,6 @@ module.exports.showCampground = async (req, res) => {
                 path: `author`
             }
         }).populate(`author`);
-    console.log(campground)
     if (!campground) {
         req.flash(`error`, `キャンプ場が見つかりませんでした`);
         return res.redirect(`/campgrounds`);
@@ -29,10 +30,10 @@ module.exports.showCampground = async (req, res) => {
 
 module.exports.createCampground = async (req, res) => {
     const campground = new Campground(req.body.campground);
+    await createGeo(req.body.campground.location, campground);
     campground.images = req.files.map(f => ({ url: f.path, filename: f.filename }))
     campground.author = req.user._id;
     await campground.save();
-    console.log(campground)
     req.flash(`success`, `新しいキャンプ場を登録したぞはげ`);
     res.redirect(`/campgrounds/${campground._id}`);
 };
@@ -59,6 +60,13 @@ module.exports.updateCampground = async (req, res) => {
     const imgs = req.files.map(f => ({ url: f.path, filename: f.filename }))
     campground.images.push(...imgs);
     await campground.save();
+    if (req.body.deleteImages) {
+        for (let filename of req.body.deleteImages) {
+            await cloudinary.uploader.destroy(filename);
+        }
+        await campground.updateOne({ $pull: { images: { filename: { $in: req.body.deleteImages } } } })
+
+    }
     req.flash(`success`, `キャンプ場を更新しました`)
     res.redirect(`/campgrounds/${id}`);
 }

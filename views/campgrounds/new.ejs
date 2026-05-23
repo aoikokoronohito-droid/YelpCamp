@@ -1,48 +1,49 @@
 <% layout(`layouts/boilerplate`) %>
-
-    <div class="row">
-        <h1 class="text-center">キャンプ場の新規登録</h1>
-        <div class="offset-3 col-6">
-            <form action="/campgrounds" method="POST" class="validated-form" novalidate enctype="multipart/form-data">
-                <div>
-                    <label class="form-label" for="title">タイトル</label>
-                    <input class="form-control" type="text" name="campground[title]" id="title" placeholder="title"
-                        required>
-                    <div class="valid-feedback">ok</div>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label" for="location">場所</label>
-                    <input class="form-control" type="text" name="campground[location]" id="location"
-                        placeholder="location" required>
-                    <div class="valid-feedback">ok</div>
-                </div>
-                <div class="mb-3">
-                    <!-- <label class="form-label" for="image">画像URL</label>
-                    <input class="form-control" type="text" name="campground[image]" id="location" placeholder="image"
-                        required>
-                    <div class="valid-feedback">ok</div> -->
-                    <input type="file" name="image" id="" multiple>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label" for="price">価格</label>
-                    <div class="input-group mb-3">
-                        <span class="input-group-text" id="price-label">￥</span>
-                        <input type="text" class="form-control" id="price" placeholder="price" aria-label="price"
-                            aria-describedby="price" name="campground[price]" required>
+    <div class="container">
+        <div class="row">
+            <h1 class="text-center">キャンプ場の新規登録</h1>
+            <div class="offset-md-3 col-md-6">
+                <form action="/campgrounds" method="POST" class="validated-form" novalidate
+                    enctype="multipart/form-data">
+                    <div>
+                        <label class="form-label" for="title">タイトル</label>
+                        <input class="form-control" type="text" name="campground[title]" id="title" placeholder="title"
+                            required>
                         <div class="valid-feedback">ok</div>
                     </div>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label" for="description">説明</label>
-                    <textarea class="form-control" type="text" name="campground[description]" id="location"
-                        placeholder="description" maxlength="300" required></textarea>
-                    <div class="valid-feedback">ok</div>
-                </div>
-                <div class="d-flex justify-content-evenly">
-                    <button class="btn btn-primary">登録 subscription</button>
-                    <a class="btn btn-info" href="/campgrounds">一覧に戻る</a>
-                </div>
-            </form>
+                    <div class="mb-3">
+                        <label class="form-label" for="location">場所</label>
+                        <input class="form-control" type="text" name="campground[location]" id="location"
+                            placeholder="location" required>
+                        <div class="valid-feedback">ok</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="price">価格</label>
+                        <div class="input-group mb-3">
+                            <span class="input-group-text" id="price-label">￥</span>
+                            <input type="text" class="form-control" id="price" placeholder="price" aria-label="price"
+                                aria-describedby="price" name="campground[price]" required>
+                            <div class="valid-feedback">ok</div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="description">説明</label>
+                        <textarea class="form-control" type="text" name="campground[description]" id="location"
+                            placeholder="description" maxlength="300" required></textarea>
+                        <div class="valid-feedback">ok</div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="mb-3">
+                            <label for="image" class="form-label">画像をアップロード</label>
+                            <input class="form-control" type="file" id="image" name="image" multiple>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-evenly">
+                        <button class="btn btn-primary">登録 subscription</button>
+                        <a class="btn btn-info" href="/campgrounds">一覧に戻る</a>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
     </div>

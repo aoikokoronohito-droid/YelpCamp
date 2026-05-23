@@ -2,6 +2,10 @@ const mongoose = require(`mongoose`);
 const Campground = require(`../models/campground`);
 const cities = require(`./cities`);
 const { descriptors, places } = require(`./seedHelpers`);
+require('dotenv').config();
+const maptilerClient = require("@maptiler/client");
+const maptilerApiKey = process.env.MAPTILER_API_KEY ;
+maptilerClient.config.apiKey = maptilerApiKey;
 
 mongoose.connect(`mongodb://localhost:27017/yelp-camp`,
     { useNewUrlParser: true, useUnifiedTopology: true, useCreateIndex: true })
@@ -18,7 +22,7 @@ const sample = (array) => array[Math.floor(Math.random() * array.length)]
 
 const seedDB = async () => {
     await Campground.deleteMany({});
-    for (let i = 0; i < 50; i++) {
+    for (let i = 0; i < 10; i++) {
         const randomCityIndex = Math.floor(Math.random() * cities.length);
         const price = Math.floor(Math.random() * 2000 + 1000)
 
@@ -44,6 +48,13 @@ const seedDB = async () => {
                 }
             ]
         });
+
+        const geoData = await maptilerClient.geocoding.forward(
+            camp.location,
+            { limit: 1 }
+        );
+        camp.geometry = geoData.features[0].geometry;
+    
         await camp.save();
     }
     console.log(`mongodbへの保存完了`)

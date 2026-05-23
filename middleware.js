@@ -4,8 +4,7 @@ const Campground = require(`./models/campground`);
 const Review =  require(`./models/review`);
 
 module.exports.isLoggedIn = (req, res, next) => {
-    console.log(`req.user`,req.user);
-    if (!req.isAuthenticated()) {
+        if (!req.isAuthenticated()) {
         req.session.returnTo = req.originalUrl; 
         req.flash(`error`, `ログインしてください`);
         return res.redirect(`/login`);
@@ -22,10 +21,10 @@ module.exports.storeReturnTo=(req,res,next)=>{
 
 module.exports.validateCampground = (req, res, next) => {
 
-    // const { error } = campgroundSchema.validate(req.body)
-    console.log("=== Joiチェック直前のreq.body ===");
-    console.log(req.body); // これが「犯行現場」の証拠写真です
-    console.log("===============================");
+    const { error } = campgroundSchema.validate(req.body)
+    // console.log("=== Joiチェック直前のreq.body ===");
+    // console.log(req.body); // これが「犯行現場」の証拠写真です
+    // console.log("===============================");
     if (error) {
         const msg = error.details.map(detail => detail.message).join(`,`);
         throw new ExpressError(msg, 400)

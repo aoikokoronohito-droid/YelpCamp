@@ -10,7 +10,7 @@
                         </div>
                         <% }) %>
                 </div>
-                <% if(campground.images.length > 1) {%>
+                <% if(campground.images.length> 1) {%>
                     <button class="carousel-control-prev" type="button" data-bs-target="#campgroundCarousel"
                         data-bs-slide="prev">
                         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -55,6 +55,7 @@
             </div>
         </div>
         <div class="col-6">
+            <div id="map"></div>
             <h2>レビュー</h2>
             <% if(currentUser) { %>
                 <form action="/campgrounds/<%= campground._id %>/reviews" class="mb-3 validated-form" method="POST"
@@ -114,3 +115,8 @@
                         <% } %>
         </div>
     </div>
+    <script>
+        const maptilerApiKey = '<%= process.env.MAPTILER_API_KEY %>';
+        const campground = <%- JSON.stringify(campground) %>;
+    </script>
+    <script src="/javascripts/showPageMap.js"></script>
