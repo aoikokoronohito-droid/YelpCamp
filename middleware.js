@@ -2,6 +2,8 @@ const ExpressError = require(`./utils/ExpressError`);
 const { campgroundSchema ,reviewSchema} = require(`./schemas`);
 const Campground = require(`./models/campground`);
 const Review =  require(`./models/review`);
+const Joi = require('joi');
+
 
 module.exports.isLoggedIn = (req, res, next) => {
         if (!req.isAuthenticated()) {
@@ -22,9 +24,6 @@ module.exports.storeReturnTo=(req,res,next)=>{
 module.exports.validateCampground = (req, res, next) => {
 
     const { error } = campgroundSchema.validate(req.body)
-    // console.log("=== Joiチェック直前のreq.body ===");
-    // console.log(req.body); // これが「犯行現場」の証拠写真です
-    // console.log("===============================");
     if (error) {
         const msg = error.details.map(detail => detail.message).join(`,`);
         throw new ExpressError(msg, 400)
@@ -62,3 +61,15 @@ module.exports.validateReview = (req, res, next) => {
         next();
     }
 }
+
+const strictQuerySchema = Joi.object().keys({}).unknown(false);
+
+module.exports.validateStrictQuery = (req, res, next) => {
+    // req.query（URLの?以降のデータ）をチェック
+    const { error } = strictQuerySchema.validate(req.query);
+    if (error) {
+        // もし1つでも余計なデータが入っていたら、容赦なくエラーにする！
+        throw new ExpressError('このURLには余計なパラメータをつけちゃダメだぞ！', 400);
+    }
+    next();
+};
